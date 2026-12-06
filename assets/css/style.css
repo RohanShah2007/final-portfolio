@@ -1,0 +1,732 @@
+/* ==========================================================================
+   Portfolio styles
+   Built on Bootstrap 5.3. Bootstrap handles the grid, navbar, and
+   forms; this file sets the identity: Pitt colors, type, and the hero trace.
+
+   Contents
+   1. Fonts
+   2. Tokens (colors, type scale, spacing)
+   3. Base
+   4. Navigation
+   5. Hero
+   6. Section bands and shared blocks
+   7. Field of study
+   8. Interests
+   9. Portfolio list
+   10. Contact
+   11. Motion and print preferences
+   ========================================================================== */
+
+/* 1. Fonts ---------------------------------------------------------------- */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. Tokens ----------------------------------------------------------------- */
+:root {
+  /* Pitt's official blue and gold, plus three neutrals */
+  --royal: #003594;
+  --royal-deep: #00276e;
+  --gold: #FFB81C;
+  --gold-soft: #ffd47a;
+  --ink: #0A1A3F;
+  --paper: #F5F7FB;
+  --white: #ffffff;
+  --slate: #4A5878;
+  --rule: #D5DBE8;
+
+  --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Type scale: 1.25 ratio on an 18px body */
+  --step--1: 0.889rem;
+  --step-0: 1.125rem;
+  --step-1: 1.406rem;
+  --step-2: 1.758rem;
+  --step-3: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+
+  --measure: 66ch;
+  --band-pad: clamp(4.5rem, 3rem + 6vw, 8rem);
+  --nav-h: 64px;
+
+  /* Bootstrap overrides */
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: var(--step-0);
+  --bs-body-line-height: 1.65;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--paper);
+  --bs-link-color: var(--royal);
+  --bs-link-color-rgb: 0, 53, 148;
+  --bs-link-hover-color: var(--royal-deep);
+  --bs-link-hover-color-rgb: 0, 39, 110;
+  --bs-border-color: var(--rule);
+  --bs-focus-ring-color: rgba(255, 184, 28, 0.6);
+}
+
+/* 3. Base -------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+body:focus {
+  outline: none;
+}
+
+h1, h2, h3, h4,
+.btn,
+.navbar,
+.form-label {
+  font-family: var(--font-display);
+}
+
+h2, h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+p, li, dd {
+  max-width: var(--measure);
+}
+
+a {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* Buttons: two solid styles and one quiet link-style */
+.btn {
+  --bs-btn-font-weight: 650;
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0.6rem;
+  --bs-btn-border-radius: 3px;
+  font-stretch: 105%;
+}
+
+.btn-gold {
+  --bs-btn-bg: var(--gold);
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--gold);
+  --bs-btn-hover-bg: var(--gold-soft);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-border-color: var(--gold-soft);
+  --bs-btn-active-bg: #e8a40f;
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-disabled-bg: var(--gold);
+  --bs-btn-disabled-color: var(--ink);
+}
+
+.btn-outline-paper {
+  --bs-btn-bg: var(--ink);
+  --bs-btn-color: var(--paper);
+  --bs-btn-border-color: rgba(245, 247, 251, 0.55);
+  --bs-btn-hover-bg: var(--paper);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-border-color: var(--paper);
+}
+
+.btn-royal {
+  --bs-btn-bg: var(--royal);
+  --bs-btn-color: var(--white);
+  --bs-btn-border-color: var(--royal);
+  --bs-btn-hover-bg: var(--royal-deep);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-border-color: var(--royal-deep);
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-active-color: var(--white);
+}
+
+.btn-link-royal {
+  --bs-btn-color: var(--royal);
+  --bs-btn-hover-color: var(--royal-deep);
+  --bs-btn-padding-x: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 4. Navigation -------------------------------------------------------------- */
+.site-nav {
+  min-height: var(--nav-h);
+  background: rgba(10, 26, 63, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.site-nav .navbar-brand {
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+}
+
+.site-nav .navbar-brand:hover {
+  color: var(--gold-soft);
+}
+
+.site-nav .nav-link {
+  --bs-nav-link-color: rgba(245, 247, 251, 0.78);
+  --bs-nav-link-hover-color: var(--white);
+  font-weight: 550;
+  font-size: 0.98rem;
+  padding-inline: 0.85rem !important;
+  position: relative;
+}
+
+/* Scrollspy marks the section in view with a gold underline */
+.site-nav .nav-link.active {
+  color: var(--white);
+}
+
+.site-nav .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--gold);
+}
+
+@media (max-width: 767.98px) {
+  /* Solid background on phones so the open menu never shows the hero through it */
+  .site-nav {
+    background: var(--ink);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .site-nav .navbar-collapse {
+    padding-bottom: 0.75rem;
+  }
+
+  .site-nav .nav-link {
+    font-size: 1.1rem;
+    padding-block: 0.7rem;
+  }
+
+  .site-nav .nav-link.active::after {
+    left: 0.85rem;
+    right: auto;
+    width: 2rem;
+  }
+}
+
+/* 5. Hero -------------------------------------------------------------------- */
+/* Phones and tablets: the photo fills the hero behind the name.
+   Desktop (992px+): name on the left, the photo framed on the right, kept near
+   its own size so the small source image stays sharp. */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--nav-h) + 3rem) 0 4rem;
+  color: var(--paper);
+  background-color: var(--ink);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-inner {
+  position: static;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  margin: 0;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Darken the lower part of the photo so the name reads clearly */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10, 26, 63, 0.15) 0%, rgba(10, 26, 63, 0.55) 45%, rgba(10, 26, 63, 0.94) 78%);
+}
+
+.hero-photo figcaption {
+  display: none;
+}
+
+.hero-name {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  font-size: clamp(4.5rem, 1rem + 16vw, 8rem);
+}
+
+/* First name set wide, last name set condensed: the type itself is the gesture */
+.hero-first {
+  display: block;
+  font-stretch: 125%;
+  color: var(--paper);
+}
+
+.hero-last {
+  display: block;
+  font-stretch: 62%;
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 1.12em;
+}
+
+.hero-lede {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  line-height: 1.45;
+  max-width: 30ch;
+  color: rgba(245, 247, 251, 0.92);
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (min-width: 992px) {
+  .hero {
+    align-items: center;
+    padding-bottom: 3rem;
+    /* Engineering graph paper behind the name */
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+
+  .hero::after {
+    background: radial-gradient(90% 70% at 90% 100%, rgba(0, 53, 148, 0.7), transparent 60%);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-name {
+    font-size: clamp(6rem, 1rem + 7.5vw, 9.5rem);
+  }
+
+  .hero-photo {
+    position: relative;
+    inset: auto;
+    z-index: auto;
+    justify-self: end;
+    width: min(100%, 30rem);
+  }
+
+  .hero-photo img {
+    height: auto;
+    max-height: calc(100vh - var(--nav-h) - 7rem);
+    aspect-ratio: 3 / 4;
+    /* A solid gold block offset behind the photo: Pitt's colors, no shadow tricks */
+    box-shadow: 1.25rem 1.25rem 0 var(--gold);
+  }
+
+  .hero-photo figcaption {
+    display: block;
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: rgba(245, 247, 251, 0.65);
+  }
+}
+/* 6. Section bands and shared blocks ----------------------------------------- */
+.band {
+  padding-block: var(--band-pad);
+}
+
+.band-paper {
+  background: var(--paper);
+}
+
+.band-white {
+  background: var(--white);
+  border-block: 1px solid var(--rule);
+}
+
+.band-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.section-title {
+  font-size: var(--step-3);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+  color: var(--royal);
+}
+
+.band-ink .section-title {
+  color: var(--paper);
+}
+
+/* A short gold bar under each section title ties the bands together */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.9rem;
+  background: var(--gold);
+}
+
+.section-intro {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--slate);
+  margin-bottom: 3rem;
+  max-width: 52ch;
+}
+
+.band-ink .section-intro {
+  color: rgba(245, 247, 251, 0.78);
+}
+
+/* 7. Field of study ----------------------------------------------------------- */
+.lead-serif {
+  font-size: var(--step-2);
+  line-height: 1.45;
+  max-width: 40ch;
+  margin: 0;
+}
+
+/* 8. Interests --------------------------------------------------------------- */
+.interest-grid {
+  row-gap: 2.75rem;
+}
+
+@media (min-width: 768px) {
+  .interest-grid {
+    --bs-gutter-x: 4rem;
+  }
+}
+
+.interest {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  column-gap: 1.25rem;
+  align-items: start;
+}
+
+.interest h3 {
+  font-size: var(--step-1);
+  margin: 0.4rem 0 0.5rem;
+}
+
+.interest p {
+  margin: 0;
+  color: #2a3654;
+}
+
+.interest-icon {
+  width: 3rem;
+  height: 3rem;
+  fill: none;
+  stroke: var(--royal);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 9. Portfolio list ----------------------------------------------------------- */
+.work-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) auto;
+  gap: 1rem 2.5rem;
+  align-items: start;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--rule);
+  max-width: none;
+}
+
+.work-genre {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 75%;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--royal);
+}
+
+.work-body h3 {
+  font-size: var(--step-2);
+  font-weight: 750;
+  margin-bottom: 0.5rem;
+}
+
+.work-body p {
+  margin: 0;
+  color: #2a3654;
+}
+
+.work-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+  min-width: 10rem;
+}
+
+@media (max-width: 991.98px) {
+  .work {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .work-actions {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 0.75rem;
+  }
+}
+
+/* 10. Contact ----------------------------------------------------------------- */
+.contact-form .form-label {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--paper);
+}
+
+.contact-form .form-control,
+.contact-form .form-select {
+  border-radius: 3px;
+  border: 1px solid rgba(245, 247, 251, 0.35);
+  background-color: rgba(245, 247, 251, 0.06);
+  color: var(--paper);
+  font-size: 1.05rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.contact-form .form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23F5F7FB' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.contact-form .form-select option {
+  color: var(--ink);
+}
+
+.contact-form .form-control:focus,
+.contact-form .form-select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(255, 184, 28, 0.35);
+  background-color: rgba(245, 247, 251, 0.1);
+  color: var(--paper);
+}
+
+.contact-form .was-validated .form-control:invalid,
+.contact-form .form-control.is-invalid,
+.was-validated .contact-form .form-control:invalid,
+.was-validated .form-select:invalid {
+  border-color: #ff9b8a;
+}
+
+.contact-form .invalid-feedback {
+  color: #ffb3a6;
+  font-size: 0.95rem;
+}
+
+/* Success styling from Bootstrap would turn every field green; keep them neutral */
+.was-validated .form-control:valid,
+.was-validated .form-select:valid {
+  border-color: rgba(245, 247, 251, 0.35);
+  background-image: none;
+}
+
+.was-validated .form-select:valid {
+  --bs-form-select-bg-icon: none;
+}
+
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-status {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: rgba(245, 247, 251, 0.85);
+}
+
+.form-status[data-state="success"] {
+  color: var(--gold);
+}
+
+.form-status[data-state="error"] {
+  color: #ffb3a6;
+}
+
+.form-status a {
+  color: inherit;
+}
+
+.band-ink a {
+  color: var(--gold);
+}
+
+.band-ink a:hover {
+  color: var(--gold-soft);
+}
+
+/* 11. Motion and print -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .site-nav,
+  .hero-actions,
+  .contact-form,
+  .work-actions {
+    display: none !important;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 1rem 0;
+    background: none;
+    color: var(--ink);
+  }
+
+  .hero-photo {
+    position: static;
+    width: 3in;
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  .hero-first,
+  .hero-lede {
+    color: var(--ink);
+  }
+
+  .band {
+    padding-block: 1.5rem;
+  }
+
+  .band-ink {
+    background: none;
+    color: var(--ink);
+  }
+}
+
+/* Short sections (field of study) don't need a full band of padding */
+.band-compact {
+  padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem);
+}
+
+/* Headings followed straight by content (no intro line) get more room */
+.section-title {
+  margin-bottom: 2.25rem;
+}
+
+.section-title + .section-intro {
+  margin-top: -0.75rem;
+}
+
+.band-compact .section-title {
+  margin-bottom: 1.5rem;
+}
+
+/* One link per project: line the buttons up on the right edge on wide screens */
+@media (min-width: 992px) {
+  .work-actions {
+    align-items: flex-end;
+  }
+}
+
+/* Keep the form at a comfortable width now that it has the section to itself */
+.contact-form {
+  max-width: 48rem;
+}

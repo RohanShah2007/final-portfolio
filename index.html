@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<!--
+  Layout adapted from the Pitt Fuego single-page navigation template,
+  https://github.com/Pitt-Fuego/single-page-navigation
+  Copyright (c) 2020-2025 Stephen J. Quigley. Used under the MIT License.
+  Bootstrap 5.3.9: Copyright 2011-2026 The Bootstrap Authors. MIT License.
+-->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rohan Shah | Computer Science, University of Pittsburgh</title>
+  <meta name="description" content="Portfolio of Rohan Shah, a computer science student at the University of Pittsburgh.">
+  <meta name="theme-color" content="#0A1A3F">
+  <meta property="og:title" content="Rohan Shah | Portfolio">
+  <meta property="og:description" content="Computer science at the University of Pittsburgh, and six projects from my technical writing course.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/cathedral-of-learning.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+
+  <!-- Bootstrap 5.3 (served from this repo, so the site works without outside CDNs) -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <!-- Site styles: colors, type, and layout live in here -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<!--
+  Page structure (body → sections → blocks), adapted from the Pitt Fuego
+  single-page-navigation template and rebuilt on Bootstrap 5:
+
+  body
+  ├── header  .site-nav        fixed navigation bar (Bootstrap navbar + scrollspy)
+  └── main
+      ├── section #top         a. hero image with my name
+      ├── section #study       b. field of study
+      ├── section #interests   c. relevant hobbies and interests
+      ├── section #portfolio   d. portfolio with links to my six projects
+      └── section #contact     e. contact form
+-->
+
+<body data-bs-spy="scroll" data-bs-target="#siteNav" data-bs-root-margin="0px 0px -55%">
+
+  <a class="skip-link" href="#study">Skip to content</a>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="site-nav navbar navbar-expand-md fixed-top" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand" href="#top">RS<span class="visually-hidden">, Rohan Shah, back to top</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav"
+        aria-controls="siteNav" aria-expanded="false" aria-label="Open the menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <nav class="collapse navbar-collapse" id="siteNav" aria-label="Sections">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#study">Field of study</a></li>
+          <li class="nav-item"><a class="nav-link" href="#interests">Interests</a></li>
+          <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="top" class="hero" aria-labelledby="hero-name">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1 id="hero-name" class="hero-name">
+            <span class="hero-first">Rohan</span>
+            <span class="hero-last">Shah</span>
+          </h1>
+          <p class="hero-lede">Computer science student at the University of Pittsburgh.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#portfolio">See my work</a>
+            <a class="btn btn-outline-paper" href="#contact">Contact me</a>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/img/cathedral-of-learning.jpg" width="480" height="640" fetchpriority="high"
+            alt="The Cathedral of Learning at the University of Pittsburgh, seen across a sunny lawn where students relax on the grass.">
+          <figcaption>Cathedral of Learning, University of Pittsburgh</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== FIELD OF STUDY ===================== -->
+    <section id="study" class="band band-paper band-compact" aria-labelledby="study-title">
+      <div class="container">
+        <h2 id="study-title" class="section-title">Field of study</h2>
+        <p class="lead-serif">I study Computer Science at the University of Pittsburgh.</p>
+      </div>
+    </section>
+
+    <!-- ===================== INTERESTS ===================== -->
+    <section id="interests" class="band band-white" aria-labelledby="interests-title">
+      <div class="container">
+        <h2 id="interests-title" class="section-title">Hobbies and interests</h2>
+
+        <div class="row interest-grid">
+          <article class="col-md-6 interest">
+            <svg class="interest-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <rect x="14" y="5" width="20" height="38" rx="3" />
+              <path d="M21 37h6M19 14h10M19 20h10M19 26h6" />
+            </svg>
+            <div>
+              <h3>Building software for real problems</h3>
+              <p>I like making software solutions, like apps, for real-world problems.</p>
+            </div>
+          </article>
+
+          <article class="col-md-6 interest">
+            <svg class="interest-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <rect x="12" y="10" width="24" height="18" rx="3" />
+              <circle cx="19" cy="19" r="2.5" />
+              <circle cx="29" cy="19" r="2.5" />
+              <path d="M24 10V5M16 28v6M32 28v6M10 40h28M14 34h20" />
+            </svg>
+            <div>
+              <h3>Robotics and small projects</h3>
+              <p>I enjoy robotics and building small projects.</p>
+            </div>
+          </article>
+
+          <article class="col-md-6 interest">
+            <svg class="interest-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <path d="M24 6a12 12 0 0 0-7 21.7c1.3 1 2 2.4 2 4V34h10v-2.3c0-1.6.7-3 2-4A12 12 0 0 0 24 6z" />
+              <path d="M19 39h10M21 43h6M24 14v8M20 18h8" />
+            </svg>
+            <div>
+              <h3>Big Idea Center</h3>
+              <p>I'm working with the <a href="https://www.bigidea.pitt.edu/" target="_blank" rel="noopener">Big Idea
+                  Center</a>, Pitt's hub for student innovation and entrepreneurship.</p>
+            </div>
+          </article>
+
+          <article class="col-md-6 interest">
+            <svg class="interest-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+              <rect x="6" y="8" width="36" height="24" rx="2" />
+              <path d="M14 18l-4 4 4 4M22 18l4 4-4 4M18 40l6-8 6 8" />
+            </svg>
+            <div>
+              <h3>Teaching assistant</h3>
+              <p>I'm a teaching assistant for computer science classes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PORTFOLIO ===================== -->
+    <section id="portfolio" class="band band-paper" aria-labelledby="portfolio-title">
+      <div class="container">
+        <h2 id="portfolio-title" class="section-title">Portfolio</h2>
+
+        <!-- Each .work row: genre | title + summary | link -->
+        <ol class="work-list">
+
+          <li class="work">
+            <p class="work-genre">Proposal</p>
+            <div class="work-body">
+              <h3>A Python Track for Pitt CS</h3>
+              <p>A proposal for a pilot of parallel Java and Python sections in one required data structures course.</p>
+            </div>
+            <div class="work-actions">
+              <a class="btn btn-royal" href="https://docs.google.com/document/d/14IixYWNS9zMRAAfqBWtYOpCI-HicA7yX4W3BKqsE9_k/edit?usp=sharing" target="_blank" rel="noopener">Open document</a>
+            </div>
+          </li>
+
+          <li class="work">
+            <p class="work-genre">Safety document</p>
+            <div class="work-body">
+              <h3>Think Before You Click</h3>
+              <p>A one-page break-room notice that teaches employees how to spot a phishing email and what to do about it.</p>
+            </div>
+            <div class="work-actions">
+              <a class="btn btn-royal" href="assets/docs/safety-document.pdf" target="_blank" rel="noopener">Open PDF</a>
+            </div>
+          </li>
+
+          <li class="work">
+            <p class="work-genre">Infographic</p>
+            <div class="work-body">
+              <h3>Your Password Isn't Enough</h3>
+              <p>A one-page infographic that makes the case for turning on multi-factor authentication.</p>
+            </div>
+            <div class="work-actions">
+              <a class="btn btn-royal" href="assets/docs/infographic.pdf" target="_blank" rel="noopener">Open PDF</a>
+            </div>
+          </li>
+
+          <li class="work">
+            <p class="work-genre">Project</p>
+            <div class="work-body">
+              <h3>Fantasy Football Lineup Chatbot</h3>
+              <p>An AI chatbot, built as a Google Gemini Gem, that compares NFL players' past stats to help fantasy football managers set their lineups.</p>
+            </div>
+            <div class="work-actions">
+              <a class="btn btn-royal" href="https://gemini.google.com/gem/1il1D58TydQQ9AXxU4R87t2ipG6TK5HiA?usp=sharing" target="_blank" rel="noopener">Try the chatbot</a>
+            </div>
+          </li>
+
+          <li class="work">
+            <p class="work-genre">Usability study</p>
+            <div class="work-body">
+              <h3>Testing the Fantasy Football Chatbot</h3>
+              <p>A think-aloud usability study of our chatbot with three users. All three finished the task, but only one felt confident in its pick.</p>
+            </div>
+            <div class="work-actions">
+              <a class="btn btn-royal" href="https://docs.google.com/document/d/1TjV7KgnvJaYtbyr_k54i4NtgHptTvmIdbXlwAIy3fRM/edit?usp=sharing" target="_blank" rel="noopener">Open report</a>
+            </div>
+          </li>
+
+          <li class="work">
+            <p class="work-genre">Oral presentation</p>
+            <div class="work-body">
+              <!-- EDIT-PRESENTATION: give the talk its real title and a one-sentence summary -->
+              <h3>Presentation slides</h3>
+              <p>The slide deck from my oral presentation for the course.</p>
+            </div>
+            <div class="work-actions">
+              <a class="btn btn-royal" href="https://docs.google.com/presentation/d/1_9tGEWuC8Q05aLdsu9mnOAk6Ka2KgCIJ1y2iYubI1S8/edit?usp=sharing" target="_blank" rel="noopener">Open slides</a>
+            </div>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="band band-ink" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title" class="section-title">Contact</h2>
+
+        <!--
+          EDIT-EMAIL: put your email in data-email below. The form sends through
+          FormSubmit (formsubmit.co); see the README for the one-time activation.
+        -->
+        <form id="contactForm" class="contact-form" data-email="" novalidate>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label for="cf-name" class="form-label">Your name</label>
+              <input type="text" class="form-control" id="cf-name" name="name" autocomplete="name" required maxlength="100">
+              <div class="invalid-feedback">Enter your name so I know who to reply to.</div>
+            </div>
+            <div class="col-sm-6">
+              <label for="cf-email" class="form-label">Your email</label>
+              <input type="email" class="form-control" id="cf-email" name="email" autocomplete="email" required maxlength="200">
+              <div class="invalid-feedback">Enter an email address like name@example.com.</div>
+            </div>
+            <div class="col-12">
+              <label for="cf-message" class="form-label">Message</label>
+              <textarea class="form-control" id="cf-message" name="message" rows="5" required minlength="10" maxlength="3000"></textarea>
+              <div class="invalid-feedback">Write at least 10 characters.</div>
+            </div>
+            <!-- Spam trap: people never see or fill this field; bots usually do -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="cf-company">Leave this empty</label>
+              <input type="text" id="cf-company" name="_honey" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+              <button type="submit" class="btn btn-gold" data-submit>Send message</button>
+              <p class="form-status mb-0" role="status" aria-live="polite" data-status></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
